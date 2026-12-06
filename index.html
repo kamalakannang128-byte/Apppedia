@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppPedia</title>
+<style>
+body{font-family:Arial;background:#f0f2f5;padding:20px;text-align:center}
+h1{color:#1a73e8}
+input{width:90%;max-width:400px;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{padding:12px 20px;background:#1a73e8;color:white;border:none;border-radius:10px;margin-top:10px;font-size:16px}
+.card{background:white;padding:20px;border-radius:15px;margin:20px auto;max-width:400px;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.tag{background:#e8f0fe;color:#1a73e8;padding:4px 10px;border-radius:20px;font-size:13px}
+</style>
+</head>
+<body>
+<h1>📱 AppPedia</h1>
+<p>App name potta, athu enna panrathu nu sollidum!</p>
+<input id="search" placeholder="Ex: WhatsApp, Instagram, Duolingo...">
+<br><button onclick="findApp()">Search</button>
+<div id="result"></div>
+<script>
+const apps = {
+"whatsapp": {purpose:"Friends, family kooda chat panna, call panna, photo/video anuppa.", category:"Communication", features:"Chat, Voice Call, Video Call, Status", for_whom:"Ellarukkum"},
+"instagram": {purpose:"Photo, Reels, Story share panni friends kooda connect aaga.", category:"Social Media", features:"Reels, Story, DM, Explore", for_whom:"Photo, video pudikuravangalukku"},
+"duolingo": {purpose:"Game maari language kathuka.", category:"Education", features:"Daily Lessons, Streak, Quiz", for_whom:"Language kathuka nenaikuravangalukku"},
+"paytm": {purpose:"Mobile recharge, bill pay panna, money anuppa.", category:"Finance", features:"UPI, Recharge, Bill Pay", for_whom:"Daily payment pannuravangalukku"},
+"swiggy": {purpose:"Veetla irunthe food order panna.", category:"Food Delivery", features:"Food Order, Track, Offers", for_whom:"Food lovers ku"},
+"notion": {purpose:"Notes ezhutha, project plan panna, to-do manage panna.", category:"Productivity", features:"Notes, To-Do, Database", for_whom:"Students, Working people ku"}
+};
+function findApp(){
+let name = document.getElementById("search").value.toLowerCase().trim();
+let app = apps[name];
+let box = document.getElementById("result");
+if(app){
+box.innerHTML = `<div class="card"><h2>${name.toUpperCase()}</h2><span class="tag">${app.category}</span><p><b>Purpose:</b> ${app.purpose}</p><p><b>Features:</b> ${app.features}</p><p><b>Yaarukku:</b> ${app.for_whom}</p></div>`;
+} else {
+box.innerHTML = `<div class="card"><p>😅 Intha app innum database la illa da. Innum konjam apps add pannu!</p></div>`;
+}
+}
+</script>
+</body>
+</html>
